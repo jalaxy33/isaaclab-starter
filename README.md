@@ -7,9 +7,13 @@ code in their own repo.
 ## Install
 
 ```bash
-./scripts/sync.sh                    # base: 191 packages, .venv ~7 GB
-./scripts/sync.sh --extra isaacsim   # with Isaac Sim: 276 packages, .venv ~25 GB
-./run --sync                         # same as the previous line
+./run --sync      # installs Isaac Sim too: 276 packages, .venv ~25 GB
+```
+
+Base package set, without Isaac Sim:
+
+```bash
+./scripts/sync.sh      # 191 packages, .venv ~7 GB
 ```
 
 Both load `scripts/env.sh` first: its timeout and mirror settings are what make the
