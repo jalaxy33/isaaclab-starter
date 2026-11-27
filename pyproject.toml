@@ -1,5 +1,5 @@
 [project]
-name = "isaaclab-dep"
+name = "isaaclab-starter"
 version = "0.1.0"
 description = "Isaac Lab consumed as a dependency: environment template, no project code."
 requires-python = ">=3.12,<3.13"

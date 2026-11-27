@@ -1,7 +1,7 @@
-# isaaclab-dep
+# isaaclab-starter
 
-把 Isaac Lab 当依赖库用的例子项目。本机需要的适配都在这个目录里，不改全局 uv / git
-配置，也不改 IsaacLab 的 checkout。
+把 Isaac Lab 当依赖库用的环境模板。本机需要的适配都在这个目录里，不改全局 uv / git
+配置，也不改 IsaacLab 的 checkout；新项目从这里拷配置和脚本，任务代码写在项目自己那边。
 
 ## 安装
 
