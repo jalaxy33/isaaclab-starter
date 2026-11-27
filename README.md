@@ -1,28 +1,29 @@
 # isaaclab-starter
 
-把 Isaac Lab 当依赖库用的环境模板。本机需要的适配都在这个目录里，不改全局 uv / git
-配置，也不改 IsaacLab 的 checkout；新项目从这里拷配置和脚本，任务代码写在项目自己那边。
+Template for consuming Isaac Lab as a dependency. Local adaptations live in this
+directory; new projects copy the config and scripts from here and keep their own task
+code in their own repo.
 
-## 安装
+## Install
 
 ```bash
-./scripts/sync.sh                    # base：191 个包，.venv 约 7 GB
-./scripts/sync.sh --extra isaacsim   # 共 276 个包，.venv 约 25 GB
-./run --sync                         # 同上一行
+./scripts/sync.sh                    # base: 191 packages, .venv ~7 GB
+./scripts/sync.sh --extra isaacsim   # with Isaac Sim: 276 packages, .venv ~25 GB
+./run --sync                         # same as the previous line
 ```
 
-装依赖一律走 `./scripts/sync.sh`（或 `./run --sync`，两者等价）：它先加载 `scripts/env.sh`，
-其中的超时和镜像设置是安装成功的必要条件。**装了 Isaac Sim 之后，同步也要带
-`--extra isaacsim`**，否则 `uv sync` 会把它卸载。装坏了、或者怀疑环境不对，跑
-`./scripts/check.sh`。
+Both load `scripts/env.sh` first: its timeout and mirror settings are what make the
+install work. Do not run `uv sync` directly — without the extra it removes Isaac Sim.
 
-## 运行
+## Run
 
 ```bash
 ./run isaaclab list_envs --all | grep Cartpole
 ./run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct
-./run --empty        # Isaac Sim 编辑器，空场景
+./run --empty        # Isaac Sim editor, empty scene
 ./run --help
 ```
 
-自己的任务用生成器：`./run isaaclab --new`。git 依赖默认走镜像，`GIT_MIRROR= ./run ...` 关掉。
+Write your own tasks with `./run isaaclab --new`. Git dependencies go through a mirror by
+default; `GIT_MIRROR= ./run ...` disables it. `./scripts/check.sh` asserts the environment
+still is what it should be.
