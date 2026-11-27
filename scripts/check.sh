@@ -7,7 +7,7 @@
 #   ./scripts/check.sh deps        install isaaclab from the wheel, not from a checkout         (~4 GB, ~10 min)
 #   ./scripts/check.sh task        our task package is discovered through the entry point       (seconds)
 #   ./scripts/check.sh git-mirror  git deps go through the mirror, no config file written       (~1 min, small clone)
-#   ./scripts/check.sh sim         Kit starts and loads extensions without soname errors        (~11 GB, GPU)
+#   ./scripts/check.sh sim         Kit starts and loads extensions without soname errors        (+.venv ~25 GB, GPU)
 #   ./scripts/check.sh all         cfg lock git-mirror deps task (sim left out)
 #   ./scripts/check.sh status      what is currently installed, changes nothing
 set -euo pipefail
@@ -114,12 +114,13 @@ check_lock() {
 
   # Catches the silent failure mode: without the override block the resolver happily
   # settles on isaaclab 3.0.0rc1 + isaacsim 6.1.0.0 and every URL looks fine.
-  local isaaclab isaacsim urllib3 newton
+  local isaaclab isaacsim urllib3 newton mujoco_warp
   isaaclab="$(locked_version isaaclab)"
   isaacsim="$(locked_version isaacsim)"
   urllib3="$(locked_version urllib3)"
   newton="$(locked_version newton)"
-  note "isaaclab=$isaaclab isaacsim=$isaacsim urllib3=$urllib3 newton=$newton torch=$(locked_version torch)"
+  mujoco_warp="$(locked_version mujoco-warp)"
+  note "isaaclab=$isaaclab isaacsim=$isaacsim urllib3=$urllib3 newton=$newton mujoco-warp=$mujoco_warp"
 
   [ "$isaaclab" = "3.0.0" ] || fail "isaaclab resolved to $isaaclab, expected the 3.0.0 release"
   pass "isaaclab is the released 3.0.0 wheel"
@@ -127,8 +128,12 @@ check_lock() {
   pass "isaacsim is 6.2.0.0"
   version_at_least "$urllib3" 2.8.0 || fail "urllib3 $urllib3 is below the 2.8.0 override"
   pass "urllib3 override applied ($urllib3)"
-  [ "$newton" = "1.9.0.dev0" ] || fail "newton resolved to $newton, expected the git override 1.9.0.dev0"
-  pass "newton git override applied"
+  # These two are what a rollout actually exercises; a dev-checkout override block
+  # satisfies the solver with versions the released wheel cannot import.
+  [ "$newton" = "1.6.1" ] || fail "newton resolved to $newton, expected the 1.6.1 release"
+  pass "newton is the 1.6.1 release"
+  [ "$mujoco_warp" = "3.12.0" ] || fail "mujoco-warp resolved to $mujoco_warp, expected 3.12.0"
+  pass "mujoco-warp matches newton 1.6.1"
   has_cu130 uv.lock || fail "no +cu130 torch build in the lock"
   pass "torch is the cu130 build"
   grep -q 'pypi.nvidia.cn' uv.lock || fail "no pypi.nvidia.cn URLs: the NVIDIA index did not come from ./uv.toml"
@@ -285,7 +290,7 @@ case "${1:-all}" in
     check_git_mirror
     check_deps
     check_task
-    note "sim stage left out of 'all': it downloads ~11 GB and needs a GPU"
+    note "sim stage left out of 'all': it needs the isaacsim extra and a GPU"
     ;;
   *) fail "unknown stage: $1" ;;
 esac
