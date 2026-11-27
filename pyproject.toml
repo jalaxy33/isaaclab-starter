@@ -2,6 +2,10 @@
 requires = ["uv_build>=0.12.6,<0.13"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+# Flat layout on purpose: this package is scaffolding, not the project's source tree.
+module-root = "."
+
 [project]
 name = "labprobe"
 version = "0.1.0"
