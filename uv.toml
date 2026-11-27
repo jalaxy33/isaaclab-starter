@@ -1,0 +1,31 @@
+# Machine-local indexes, this project only: nearest uv.toml wins, user config untouched.
+# index-strategy/prerelease must live here (uv drops them in pyproject, which is where
+# overrides must live instead). Same list as the IsaacLab checkout, so it needs no patch.
+
+index-strategy = "unsafe-best-match"
+prerelease = "allow"
+
+# .venv and the cache are on different filesystems: hardlinking always fails and warns.
+link-mode = "copy"
+
+[[index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+default = true
+
+[[index]]
+name = "pytorch-cu130"
+url = "https://mirror.sjtu.edu.cn/pytorch-wheels/cu130"
+explicit = false
+
+[[index]]
+url = "https://pypi.nvidia.cn"
+explicit = false
+
+[[index]]
+url = "https://pypi.nvidia.com"
+explicit = false
+
+[[index]]
+name = "pypi-public"
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+explicit = true
