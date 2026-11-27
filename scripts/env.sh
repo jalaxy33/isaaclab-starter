@@ -20,6 +20,6 @@ _env_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-600}"
 
 . "$_env_dir/git-mirror.sh"
-. "$_env_dir/arch-shim/env.sh"
+. "$_env_dir/arch-shim.sh"
 
 unset _env_dir

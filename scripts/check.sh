@@ -255,7 +255,7 @@ check_sim() {
 check_status() {
   echo "== installed state =="
   uv pip list 2>/dev/null | grep -Ei '^(isaaclab|isaacsim|torch|newton) ' || note "nothing matched (venv empty or not synced)"
-  ls -l scripts/arch-shim/lib 2>/dev/null || note "scripts/arch-shim/lib not created yet (run creates it)"
+  ls -l .local/lib 2>/dev/null || note ".local/lib not created yet (run creates it)"
 }
 
 case "${1:-all}" in

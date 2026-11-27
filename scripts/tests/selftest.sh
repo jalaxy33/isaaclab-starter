@@ -67,14 +67,14 @@ contains "a missing uv is reported, not a bare 'command not found'" "$out" "uv i
 run bash "$project_dir/scripts/env.sh"
 contains "running env.sh directly is refused" "$out" "meant to be sourced"
 
-for fragment in scripts/env.sh scripts/git-mirror.sh scripts/arch-shim/env.sh; do
+for fragment in scripts/env.sh scripts/git-mirror.sh scripts/arch-shim.sh; do
   expect "$fragment is not executable" "$(stat -c %a "$fragment")" "644"
 done
 
 # On a distro that already ships the sonames (Ubuntu), the shim must do nothing and
 # say nothing. Fake ldconfig is the only way to test that without leaving Arch.
-mkdir -p "$tmp/fakebin" "$tmp/shim"
-cp scripts/arch-shim/env.sh "$tmp/shim/"
+mkdir -p "$tmp/fakebin" "$tmp/fake/scripts"
+cp scripts/arch-shim.sh "$tmp/fake/scripts/"
 cat > "$tmp/fakebin/ldconfig" <<'CACHE'
 #!/bin/sh
 printf '%s\n' \
@@ -82,8 +82,8 @@ printf '%s\n' \
   "	libxml2.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxml2.so.2"
 CACHE
 chmod +x "$tmp/fakebin/ldconfig"
-PATH="$tmp/fakebin:$PATH" bash -c '. "$1/env.sh"' _ "$tmp/shim" 2>"$tmp/shim.err"
-expect "an Ubuntu-like system creates no symlinks" "$(ls -A "$tmp/shim/lib" | wc -l)" "0"
+PATH="$tmp/fakebin:$PATH" bash -c '. "$1/arch-shim.sh"' _ "$tmp/fake/scripts" 2>"$tmp/shim.err"
+expect "an Ubuntu-like system creates no symlinks" "$(ls -A "$tmp/fake/.local/lib" | wc -l)" "0"
 expect "and the shim stays quiet there" "$(wc -c < "$tmp/shim.err")" "0"
 
 # --- entry points -----------------------------------------------------------

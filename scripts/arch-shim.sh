@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Isaac Sim's asset-converter natives are built for Ubuntu, where libnsl and libxml2
-# carry .so.2 sonames that Arch does not ship. The symlinks live in ./lib and are put
+# carry .so.2 sonames that Arch does not ship. The symlinks go to .local/lib and are put
 # on the loader path for this process only; the system stays untouched. Only Kit's
 # mesh/asset import path loads that extension, never training or simulation.
-_shim_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
+#
+# Not under .venv: this file is sourced before uv creates the environment, and a bare
+# .venv/lib makes uv refuse the venv ("not a valid Python environment").
+_shim_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.local/lib"
 mkdir -p "$_shim_lib"
 _shim_cache="$(ldconfig -p 2>/dev/null || true)"
 
