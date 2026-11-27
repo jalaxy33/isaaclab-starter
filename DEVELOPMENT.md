@@ -4,29 +4,28 @@
 
 ## 脚本
 
-| 路径 | 用途 | 何时跑 |
-|---|---|---|
-| `run` | 主入口：透传 `uv run --extra isaacsim`，另带 `--empty`（编辑器空场景）、`--sync`（装依赖）、`--help` | 日常 |
-| `scripts/sync.sh` | 装依赖，`uv sync` 直通；不带 `--extra isaacsim` 时只要 base | 装/改依赖 |
-| `scripts/check.sh` | 断言环境符合预期，不改动任何东西 | 改过配置、升过 IsaacLab、换过机器、出问题 |
-| `scripts/tests/selftest.sh` | 断言脚本自身在异常环境下的行为 | 改过 `scripts/` 之后 |
-| `scripts/env.sh` | 被 source 的环境定义（超时、镜像、soname） | 不直接跑 |
-| `scripts/git-mirror.sh` | 被 source：git 依赖走镜像 | 不直接跑 |
-| `scripts/arch-shim/` | 被 source：补 Isaac Sim 需要的 `.so.2`，带生成物 `lib/` | 不直接跑 |
-| `scripts/tests/kit_smoke.py` | 无界面起 Kit 一次然后退出 | 由 `check.sh sim` 调用 |
-| `labprobe/` | 一次性脚手架：一个模块，通过入口点注册任务 | 不直接跑 |
+根目录的 `run` 是唯一入口，`./run --help` 自述它接受的开关。其余都在 `scripts/`：可执行的是维护工具，
+各自头部说明用途和参数；`scripts/tests/` 放脚本自身的测试。三个被 source 的片段（`env.sh`、
+`git-mirror.sh`、`arch-shim/env.sh`）不可执行，直接跑会被拦住——新增入口点 source `env.sh` 即可，
+不要复制里面的设置。
 
-`labprobe/` 不是项目源码树，是探针。它存在的唯一目的是证明"项目自己的任务可以挂在库外面"，
-所以用 flat layout 放在根目录而不是 `src/`。真项目从这里抄形状，不复用代码。
+不在这里列脚本清单：加一个文件就要改两处，迟早忘。用 `ls scripts/` 或看各自头部。
 
-`scripts/check.sh` 各 stage 断言什么、花多少时间，列在它自己的头部（`./scripts/check.sh` 不带参数等于
-`all`，不含 `sim`）。两个只对它有用的开关：`ISAACLAB_CHECKOUT=` 指定库源码路径（不存在时相关断言
-自动跳过），`GIT_MIRROR=` 换镜像或置空。
+改过 `scripts/` 之后跑 `scripts/tests/selftest.sh`；改过配置或升级依赖之后跑 `scripts/check.sh`
+（它不带参数等于 `all`，不含 `sim`），再跑下面「override 块」末尾那三条命令。
 
 `sim` 需要装完 isaacsim extra（`.venv` 共约 25 GB）和 GPU，已在本机验证通过；换机器后需要重跑。
+两个只对 `check.sh` 有用的开关：`ISAACLAB_CHECKOUT=` 指定库源码路径（不存在时相关断言自动跳过），
+`GIT_MIRROR=` 换镜像或置空。
 
-三个 `env.sh` / `git-mirror.sh` / `arch-shim/env.sh` 是不可执行的片段，直接跑会被拦住。新增入口点
-source `env.sh` 即可，不要复制里面的设置。
+## 自己的任务
+
+不在这个仓库里写。用标品生成器，它会带上入口点和任务注册：
+
+```bash
+./run isaaclab --new            # 交互式
+./run isaaclab --new --help     # 非交互可用 --non_interactive 加一串参数
+```
 
 ## 配置约束
 
@@ -61,7 +60,7 @@ source `env.sh` 即可，不要复制里面的设置。
 ```bash
 ./run isaaclab example markers --max_steps 30 --visualizer none
 ./run isaaclab example ray-caster --max_steps 30 --visualizer none
-./run isaaclab zero_agent --task LabProbe-Cartpole-Direct --num_envs 8 --max_steps 20
+./run isaaclab zero_agent --task Isaac-Cartpole-Direct --num_envs 8 --max_steps 20
 ```
 
 `--visualizer none` 就是无界面（`--headless` 这个参数不存在）。示例资产缓存在 `/tmp/https/`，

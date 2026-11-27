@@ -17,8 +17,8 @@
 ## 运行
 
 ```bash
-./run isaaclab list_envs --all | grep LabProbe
-./run isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
+./run isaaclab list_envs --all | grep Cartpole
+./run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct
 ./run --empty                     # Isaac Sim 编辑器，空场景
 ./run --help
 ```
@@ -26,6 +26,8 @@
 `run` 固定带 `--extra isaacsim`，`./run --sync` 是装依赖的等价入口（同样带
 `--extra isaacsim`，所以不会误卸载 Isaac Sim；只要 base 用 `./scripts/sync.sh`）。
 跑轻量命令（不需要 Kit）时用 `uv run --no-sync <cmd>`，避免引入 Isaac Sim。
+
+自己的任务不在这个仓库里写，用生成器：`./run isaaclab --new`。
 
 git 依赖默认走 GitHub 镜像，可切换或关闭：
 
