@@ -4,7 +4,7 @@
 #   ./scripts/check.sh cfg         index routing comes from ./uv.toml, global config untouched  (~1 min, metadata only)
 #   ./scripts/check.sh lock        resolution is the intended one and lands in uv.lock          (~1 min, metadata only)
 #   ./scripts/check.sh portable    a lock with official URLs can be produced per command        (~1 min, metadata only)
-#   ./scripts/check.sh deps        install isaaclab from the wheel, not from a checkout         (~4 GB, ~10 min)
+#   ./scripts/check.sh deps        isaaclab comes from the wheel, not from a checkout          (seconds)
 #   ./scripts/check.sh git-mirror  git deps go through the mirror, no config file written       (~1 min, small clone)
 #   ./scripts/check.sh sim         Kit starts and loads extensions without soname errors        (+.venv ~25 GB, GPU)
 #   ./scripts/check.sh all         cfg lock git-mirror deps (sim left out)
@@ -162,7 +162,9 @@ check_portable() {
 
 check_deps() {
   echo "== the dependency is the released wheel, not a checkout =="
-  "$script_dir/sync.sh"
+  if ! uv run --no-sync python -c "import isaaclab" >/dev/null 2>&1; then
+    fail "isaaclab is not importable here; run ./run --sync first"
+  fi
   uv run --no-sync python - <<'PY'
 import importlib.metadata as m
 import pathlib
