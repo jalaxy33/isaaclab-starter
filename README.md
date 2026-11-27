@@ -7,11 +7,11 @@
 
 ```bash
 ./scripts/sync.sh                    # base：191 个包，.venv 约 7 GB
-./scripts/sync.sh --extra isaacsim   # 再加 85 个包、约 11 GB
+./scripts/sync.sh --extra isaacsim   # 共 276 个包，.venv 约 25 GB
 ```
 
 装依赖一律走 `./scripts/sync.sh`：它先加载 `scripts/env.sh`，其中的超时和镜像设置
-是安装成功的必要条件。装坏了、或者怀疑环境不对，看 [`scripts/README.md`](scripts/README.md)。
+是安装成功的必要条件。装坏了、或者怀疑环境不对，看 [`DEVELOPING.md`](DEVELOPING.md)。
 
 ## 运行
 
