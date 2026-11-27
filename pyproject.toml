@@ -21,6 +21,8 @@ isaacsim = ["isaaclab[isaacsim]"]
 # not from a development checkout: a dev block resolves, then fails at runtime on
 # newton/mujoco-warp API drift. Without these, the resolver silently picks isaaclab
 # 3.0.0rc1 + isaacsim 6.1.0.0. Keep above any [[...]] table; bump the tag with the version.
+# uv prints a warning claiming this block is ignored in favour of uv.toml; it is wrong,
+# check.sh lock verifies the overrides apply.
 override-dependencies = [
     "numpy>=2",
     "mujoco~=3.12.0",

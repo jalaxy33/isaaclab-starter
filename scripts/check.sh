@@ -9,6 +9,12 @@
 #   ./scripts/check.sh sim         Kit starts and loads extensions without soname errors        (+.venv ~25 GB, GPU)
 #   ./scripts/check.sh all         cfg lock git-mirror deps (sim left out)
 #   ./scripts/check.sh status      what is currently installed, changes nothing
+#
+# After changing dependencies, also run one rollout: `lock` only catches the resolver
+# falling back to isaaclab 3.0.0rc1 + isaacsim 6.1.0.0. An override pinned to the wrong
+# version resolves, installs and starts fine, then dies in the environment (newton ->
+# "cannot import name 'Clamping'", mujoco-warp -> Warp's contact_force_fn overload).
+#   ./run isaaclab zero_agent --task Isaac-Cartpole-Direct --num_envs 8 --max_steps 20
 set -euo pipefail
 script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 cd "$script_dir/.."
