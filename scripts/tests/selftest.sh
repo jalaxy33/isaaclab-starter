@@ -101,14 +101,14 @@ contains "and names the stage" "$out" "unknown stage: bogus"
 
 # check cfg is about uv.toml, so the copy leaves it out.
 mkdir -p "$tmp/noindex"
-cp -r run scripts labprobe pyproject.toml uv.lock .python-version "$tmp/noindex/"
+cp -r run scripts pyproject.toml uv.lock .python-version "$tmp/noindex/"
 run "$tmp/noindex/scripts/check.sh" cfg
 expect "check cfg without uv.toml fails" "$code" "1"
 contains "and says uv.toml is missing" "$out" "uv.toml is missing"
 
 # The same copy under a path with spaces.
 mkdir -p "$tmp/with space"
-cp -r run scripts labprobe pyproject.toml uv.toml uv.lock .python-version "$tmp/with space/"
+cp -r run scripts pyproject.toml uv.toml uv.lock .python-version "$tmp/with space/"
 run bash -c 'cd "$1" && ./scripts/sync.sh --dry-run' _ "$tmp/with space"
 expect "a path with spaces works" "$code" "0"
 
@@ -136,14 +136,6 @@ if [ -e uv.lock.mirror ]; then
 else
   ok "no lock backup left behind"
 fi
-
-run env UV_PROJECT_ENVIRONMENT="$tmp/empty-venv" ./scripts/check.sh task
-expect "check task in an uninstalled environment fails" "$code" "1"
-contains "and points at sync.sh" "$out" "run ./scripts/sync.sh"
-case "$out" in
-  *Traceback*) bad "check task in an uninstalled environment dumps a traceback" ;;
-  *) ok "check task in an uninstalled environment stays readable" ;;
-esac
 
 echo
 if [ "$fails" -eq 0 ]; then

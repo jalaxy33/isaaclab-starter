@@ -1424,6 +1424,26 @@ isaacsim = [
 ]
 
 [[package]]
+name = "isaaclab-dep"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "isaaclab" },
+]
+
+[package.optional-dependencies]
+isaacsim = [
+    { name = "isaaclab", extra = ["isaacsim"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "isaaclab" },
+    { name = "isaaclab", extras = ["isaacsim"], marker = "extra == 'isaacsim'" },
+]
+provides-extras = ["isaacsim"]
+
+[[package]]
 name = "isaacsim"
 version = "6.2.0.0"
 source = { registry = "https://pypi.nvidia.cn/" }
@@ -2013,26 +2033,6 @@ wheels = [
     { url = "https://mirrors.cloud.tencent.com/pypi/packages/a0/41/85d82b0291db7504da3c2defe35c9a8a5c9803a730f297bd823d11d5fb77/kiwisolver-1.4.9-cp312-cp312-win_amd64.whl", hash = "sha256:f68208a520c3d86ea51acf688a3e3002615a7f0238002cccc17affecc86a8a54" },
     { url = "https://mirrors.cloud.tencent.com/pypi/packages/e2/92/5f3068cf15ee5cb624a0c7596e67e2a0bb2adee33f71c379054a491d07da/kiwisolver-1.4.9-cp312-cp312-win_arm64.whl", hash = "sha256:2c1a4f57df73965f3f14df20b80ee29e6a7930a57d2d9e8491a25f676e197c60" },
 ]
-
-[[package]]
-name = "labprobe"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "isaaclab" },
-]
-
-[package.optional-dependencies]
-isaacsim = [
-    { name = "isaaclab", extra = ["isaacsim"] },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "isaaclab" },
-    { name = "isaaclab", extras = ["isaacsim"], marker = "extra == 'isaacsim'" },
-]
-provides-extras = ["isaacsim"]
 
 [[package]]
 name = "lazy-importer"

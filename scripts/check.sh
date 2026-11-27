@@ -5,10 +5,9 @@
 #   ./scripts/check.sh lock        resolution is the intended one and lands in uv.lock          (~1 min, metadata only)
 #   ./scripts/check.sh portable    a lock with official URLs can be produced per command        (~1 min, metadata only)
 #   ./scripts/check.sh deps        install isaaclab from the wheel, not from a checkout         (~4 GB, ~10 min)
-#   ./scripts/check.sh task        our task package is discovered through the entry point       (seconds)
 #   ./scripts/check.sh git-mirror  git deps go through the mirror, no config file written       (~1 min, small clone)
 #   ./scripts/check.sh sim         Kit starts and loads extensions without soname errors        (+.venv ~25 GB, GPU)
-#   ./scripts/check.sh all         cfg lock git-mirror deps task (sim left out)
+#   ./scripts/check.sh all         cfg lock git-mirror deps (sim left out)
 #   ./scripts/check.sh status      what is currently installed, changes nothing
 set -euo pipefail
 script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
@@ -179,30 +178,6 @@ PY
   assert_checkout_clean "checkout still clean after install"
 }
 
-check_task() {
-  echo "== project code mounts through the entry point =="
-  # Same environment resolution as the assertions below, and no traceback when the
-  # project simply has not been installed yet.
-  if ! uv run --no-sync python -c "import labprobe, isaaclab" >/dev/null 2>&1; then
-    fail "labprobe/isaaclab not importable here; run ./scripts/sync.sh first"
-  fi
-  uv run --no-sync python - <<'PY'
-import importlib.metadata as m
-
-import gymnasium as gym
-
-groups = {ep.name: ep.value for ep in m.entry_points(group="isaaclab.tasks")}
-print(f"      isaaclab.tasks entry points: {groups}")
-assert "labprobe" in groups, "labprobe entry point not installed"
-import labprobe.tasks  # noqa: F401
-
-assert "LabProbe-Cartpole-Direct" in gym.registry, "task id was not registered"
-print("      LabProbe-Cartpole-Direct registered")
-PY
-  pass "entry point loaded and task registered"
-  note "next: ./run isaaclab list_envs --all | grep LabProbe   (needs the isaacsim extra)"
-}
-
 check_git_mirror() {
   echo "== git dependencies use the mirror, no config written =="
   local gitconfig="$HOME/.gitconfig" projectconfig=.git/config
@@ -280,7 +255,6 @@ case "${1:-all}" in
   lock) check_lock ;;
   portable) check_portable ;;
   deps) check_deps ;;
-  task) check_task ;;
   git-mirror) check_git_mirror ;;
   sim) check_sim ;;
   status) check_status ;;
@@ -289,7 +263,6 @@ case "${1:-all}" in
     check_lock
     check_git_mirror
     check_deps
-    check_task
     note "sim stage left out of 'all': it needs the isaacsim extra and a GPU"
     ;;
   *) fail "unknown stage: $1" ;;

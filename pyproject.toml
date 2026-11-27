@@ -1,15 +1,7 @@
-[build-system]
-requires = ["uv_build>=0.12.6,<0.13"]
-build-backend = "uv_build"
-
-[tool.uv.build-backend]
-# Flat layout on purpose: this package is scaffolding, not the project's source tree.
-module-root = "."
-
 [project]
-name = "labprobe"
+name = "isaaclab-dep"
 version = "0.1.0"
-description = "Probe project: Isaac Lab consumed as a dependency, every local change inside this directory."
+description = "Isaac Lab consumed as a dependency: environment template, no project code."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     # The released aggregate package bundles every isaaclab* sub-package.
@@ -19,10 +11,6 @@ dependencies = [
 [project.optional-dependencies]
 # Same shape the template generator writes: one extra, so the base install stays small.
 isaacsim = ["isaaclab[isaacsim]"]
-
-[project.entry-points."isaaclab.tasks"]
-# Loaded by the isaaclab CLI, so project tasks live here instead of in the library.
-labprobe = "labprobe.tasks"
 
 [tool.uv.sources]
 # Consuming a fork instead:
