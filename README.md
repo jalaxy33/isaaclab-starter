@@ -19,11 +19,13 @@
 ```bash
 ./run.sh isaaclab list_envs --all | grep LabProbe
 ./run.sh isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
-./run.sh python scripts/tests/kit_smoke.py      # 无界面起 Kit 一次
+./run.sh --empty                     # Isaac Sim 编辑器，空场景
+./run.sh --help
 ```
 
-`run.sh` 固定带 `--extra isaacsim`。跑轻量命令（不需要 Kit）时用
-`uv run --no-sync <cmd>`，避免引入 Isaac Sim。
+`run.sh` 固定带 `--extra isaacsim`，`./run.sh --sync` 是装依赖的等价入口（同样带
+`--extra isaacsim`，所以不会误卸载 Isaac Sim；只要 base 用 `./scripts/sync.sh`）。
+跑轻量命令（不需要 Kit）时用 `uv run --no-sync <cmd>`，避免引入 Isaac Sim。
 
 git 依赖默认走 GitHub 镜像，可切换或关闭：
 

@@ -88,6 +88,13 @@ expect "and the shim stays quiet there" "$(wc -c < "$tmp/shim.err")" "0"
 
 # --- entry points -----------------------------------------------------------
 
+run ./run.sh --help
+expect "run.sh --help exits 0" "$code" "0"
+contains "and lists the flags" "$out" "--empty"
+
+run ./run.sh --sync --dry-run
+expect "run.sh --sync forwards to sync.sh" "$code" "0"
+
 run ./scripts/check.sh bogus
 expect "an unknown check stage fails" "$code" "1"
 contains "and names the stage" "$out" "unknown stage: bogus"

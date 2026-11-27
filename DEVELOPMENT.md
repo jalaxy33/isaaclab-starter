@@ -6,8 +6,8 @@
 
 | 路径 | 用途 | 何时跑 |
 |---|---|---|
-| `run.sh` | 主入口，`uv run --extra isaacsim` | 日常 |
-| `scripts/sync.sh` | 装依赖，`uv sync` 直通 | 装/改依赖 |
+| `run.sh` | 主入口：透传 `uv run --extra isaacsim`，另带 `--empty`（编辑器空场景）、`--sync`（装依赖）、`--help` | 日常 |
+| `scripts/sync.sh` | 装依赖，`uv sync` 直通；不带 `--extra isaacsim` 时只要 base | 装/改依赖 |
 | `scripts/check.sh` | 断言环境符合预期，不改动任何东西 | 改过配置、升过 IsaacLab、换过机器、出问题 |
 | `scripts/tests/selftest.sh` | 断言脚本自身在异常环境下的行为 | 改过 `scripts/` 之后 |
 | `scripts/env.sh` | 被 source 的环境定义（超时、镜像、soname） | 不直接跑 |
