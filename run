@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#   ./run.sh isaaclab list_envs
-#   ./run.sh python scripts/tests/kit_smoke.py
-#   ./run.sh --empty          open the Isaac Sim editor with an empty stage
-#   ./run.sh --sync           install or update dependencies
-#   ./run.sh --help
+#   ./run isaaclab list_envs
+#   ./run python scripts/tests/kit_smoke.py
+#   ./run --empty          open the Isaac Sim editor with an empty stage
+#   ./run --sync           install or update dependencies
+#   ./run --help
 set -euo pipefail
 # readlink -f: a symlinked invocation must still find its siblings.
 script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
@@ -17,15 +17,15 @@ export OMNI_KIT_ACCEPT_EULA="${OMNI_KIT_ACCEPT_EULA:-YES}"
 
 usage() {
   cat <<'USAGE'
-usage: run.sh <command> [args...]   run through uv with the isaacsim extra
-       run.sh --empty [args...]     open the Isaac Sim editor with an empty stage
-       run.sh --sync [args...]      install or update dependencies (adds --extra isaacsim)
-       run.sh --help                this message
+usage: run <command> [args...]   run through uv with the isaacsim extra
+       run --empty [args...]     open the Isaac Sim editor with an empty stage
+       run --sync [args...]      install or update dependencies (adds --extra isaacsim)
+       run --help                this message
 
 examples:
-  run.sh isaaclab list_envs --all
-  run.sh isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
-  run.sh isaaclab example markers --max_steps 30 --visualizer none
+  run isaaclab list_envs --all
+  run isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
+  run isaaclab example markers --max_steps 30 --visualizer none
 USAGE
 }
 

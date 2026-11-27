@@ -6,7 +6,7 @@
 
 | 路径 | 用途 | 何时跑 |
 |---|---|---|
-| `run.sh` | 主入口：透传 `uv run --extra isaacsim`，另带 `--empty`（编辑器空场景）、`--sync`（装依赖）、`--help` | 日常 |
+| `run` | 主入口：透传 `uv run --extra isaacsim`，另带 `--empty`（编辑器空场景）、`--sync`（装依赖）、`--help` | 日常 |
 | `scripts/sync.sh` | 装依赖，`uv sync` 直通；不带 `--extra isaacsim` 时只要 base | 装/改依赖 |
 | `scripts/check.sh` | 断言环境符合预期，不改动任何东西 | 改过配置、升过 IsaacLab、换过机器、出问题 |
 | `scripts/tests/selftest.sh` | 断言脚本自身在异常环境下的行为 | 改过 `scripts/` 之后 |
@@ -59,10 +59,10 @@ source `env.sh` 即可，不要复制里面的设置。
 改完依赖后跑这三条：
 
 ```bash
-./run.sh isaaclab example markers --max_steps 30 --visualizer none
-./run.sh isaaclab example ray-caster --max_steps 30 --visualizer none
-./run.sh isaaclab zero_agent --task LabProbe-Cartpole-Direct --num_envs 8 --max_steps 20
+./run isaaclab example markers --max_steps 30 --visualizer none
+./run isaaclab example ray-caster --max_steps 30 --visualizer none
+./run isaaclab zero_agent --task LabProbe-Cartpole-Direct --num_envs 8 --max_steps 20
 ```
 
 `--visualizer none` 就是无界面（`--headless` 这个参数不存在）。示例资产缓存在 `/tmp/https/`，
-tmpfs，重启后要重下；慢的时候打开 `run.sh` 里注释掉的 `ISAACSIM_ASSET_REGION_PROFILE=china`。
+tmpfs，重启后要重下；慢的时候打开 `run` 里注释掉的 `ISAACSIM_ASSET_REGION_PROFILE=china`。

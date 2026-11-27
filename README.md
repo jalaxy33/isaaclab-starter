@@ -17,21 +17,21 @@
 ## 运行
 
 ```bash
-./run.sh isaaclab list_envs --all | grep LabProbe
-./run.sh isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
-./run.sh --empty                     # Isaac Sim 编辑器，空场景
-./run.sh --help
+./run isaaclab list_envs --all | grep LabProbe
+./run isaaclab train --rl_library rsl_rl --task LabProbe-Cartpole-Direct
+./run --empty                     # Isaac Sim 编辑器，空场景
+./run --help
 ```
 
-`run.sh` 固定带 `--extra isaacsim`，`./run.sh --sync` 是装依赖的等价入口（同样带
+`run` 固定带 `--extra isaacsim`，`./run --sync` 是装依赖的等价入口（同样带
 `--extra isaacsim`，所以不会误卸载 Isaac Sim；只要 base 用 `./scripts/sync.sh`）。
 跑轻量命令（不需要 Kit）时用 `uv run --no-sync <cmd>`，避免引入 Isaac Sim。
 
 git 依赖默认走 GitHub 镜像，可切换或关闭：
 
 ```bash
-GIT_MIRROR=https://ghfast.top/ ./run.sh ...
-GIT_MIRROR= ./run.sh ...
+GIT_MIRROR=https://ghfast.top/ ./run ...
+GIT_MIRROR= ./run ...
 ```
 
 ## 换成自己的 fork

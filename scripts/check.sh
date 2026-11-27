@@ -200,7 +200,7 @@ assert "LabProbe-Cartpole-Direct" in gym.registry, "task id was not registered"
 print("      LabProbe-Cartpole-Direct registered")
 PY
   pass "entry point loaded and task registered"
-  note "next: ./run.sh isaaclab list_envs --all | grep LabProbe   (needs the isaacsim extra)"
+  note "next: ./run isaaclab list_envs --all | grep LabProbe   (needs the isaacsim extra)"
 }
 
 check_git_mirror() {
@@ -256,7 +256,7 @@ check_sim() {
   local log
   log="$(mktemp)"
   probe_dirs+=("$log")
-  if ! timeout 600 ./run.sh python scripts/tests/kit_smoke.py 2>&1 | tee "$log"; then
+  if ! timeout 600 ./run python scripts/tests/kit_smoke.py 2>&1 | tee "$log"; then
     tail -5 "$log" >&2
     fail "the Kit smoke test did not finish, see $log"
   fi
@@ -272,7 +272,7 @@ check_sim() {
 check_status() {
   echo "== installed state =="
   uv pip list 2>/dev/null | grep -Ei '^(isaaclab|isaacsim|torch|newton) ' || note "nothing matched (venv empty or not synced)"
-  ls -l scripts/arch-shim/lib 2>/dev/null || note "scripts/arch-shim/lib not created yet (run.sh creates it)"
+  ls -l scripts/arch-shim/lib 2>/dev/null || note "scripts/arch-shim/lib not created yet (run creates it)"
 }
 
 case "${1:-all}" in

@@ -88,12 +88,12 @@ expect "and the shim stays quiet there" "$(wc -c < "$tmp/shim.err")" "0"
 
 # --- entry points -----------------------------------------------------------
 
-run ./run.sh --help
-expect "run.sh --help exits 0" "$code" "0"
+run ./run --help
+expect "run --help exits 0" "$code" "0"
 contains "and lists the flags" "$out" "--empty"
 
-run ./run.sh --sync --dry-run
-expect "run.sh --sync forwards to sync.sh" "$code" "0"
+run ./run --sync --dry-run
+expect "run --sync forwards to sync.sh" "$code" "0"
 
 run ./scripts/check.sh bogus
 expect "an unknown check stage fails" "$code" "1"
@@ -101,14 +101,14 @@ contains "and names the stage" "$out" "unknown stage: bogus"
 
 # check cfg is about uv.toml, so the copy leaves it out.
 mkdir -p "$tmp/noindex"
-cp -r run.sh scripts labprobe pyproject.toml uv.lock .python-version "$tmp/noindex/"
+cp -r run scripts labprobe pyproject.toml uv.lock .python-version "$tmp/noindex/"
 run "$tmp/noindex/scripts/check.sh" cfg
 expect "check cfg without uv.toml fails" "$code" "1"
 contains "and says uv.toml is missing" "$out" "uv.toml is missing"
 
 # The same copy under a path with spaces.
 mkdir -p "$tmp/with space"
-cp -r run.sh scripts labprobe pyproject.toml uv.toml uv.lock .python-version "$tmp/with space/"
+cp -r run scripts labprobe pyproject.toml uv.toml uv.lock .python-version "$tmp/with space/"
 run bash -c 'cd "$1" && ./scripts/sync.sh --dry-run' _ "$tmp/with space"
 expect "a path with spaces works" "$code" "0"
 

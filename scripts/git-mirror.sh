@@ -4,8 +4,8 @@
 # system config and this repo's .git/config stay as they are, and an interactive
 # `git push` / `git pull` keeps talking to github.com directly.
 #
-#   GIT_MIRROR=https://ghfast.top/ ./run.sh ...   # another mirror
-#   GIT_MIRROR= ./run.sh ...                      # plain github
+#   GIT_MIRROR=https://ghfast.top/ ./run ...   # another mirror
+#   GIT_MIRROR= ./run ...                      # plain github
 #
 # Verified against github.com/newton-physics/newton.git: v4.gh-proxy.org,
 # gh-proxy.com, ghfast.top.
