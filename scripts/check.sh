@@ -21,7 +21,6 @@ cd "$script_dir/.."
 
 . "$script_dir/env.sh"
 
-ISAACLAB_CHECKOUT="${ISAACLAB_CHECKOUT:-/SDA/Repos/company/isaac/IsaacLab}"
 GLOBAL_UV_CONFIG="$HOME/.config/uv/uv.toml"
 
 pass() { printf 'PASS  %s\n' "$*"; }
@@ -63,19 +62,6 @@ probe_project() { # <dependency>...  -> path of a throwaway project pinned to py
   printf '%s' "$dir"
 }
 
-checkout_present() { git -C "$ISAACLAB_CHECKOUT" rev-parse --git-dir >/dev/null 2>&1; }
-
-assert_checkout_clean() { # <pass message>; a missing checkout is not a failure
-  if ! checkout_present; then
-    note "no git checkout at $ISAACLAB_CHECKOUT, skipping"
-    return 0
-  fi
-  local dirty
-  dirty="$(git -C "$ISAACLAB_CHECKOUT" status --porcelain)"
-  [ -z "$dirty" ] || fail "IsaacLab checkout changed: $(printf '%s' "$dirty" | head -3)"
-  pass "$1"
-}
-
 PORTABLE_LOCK_FLAGS=(
   --default-index https://pypi.org/simple
   --index pytorch-cu130=https://download.pytorch.org/whl/cu130
@@ -108,7 +94,6 @@ check_cfg() {
   pass "project uv.toml supplied the pytorch-cu130 index (the user config alone does not)"
 
   assert_unchanged "user config ($GLOBAL_UV_CONFIG)" "$GLOBAL_UV_CONFIG" "$global_before"
-  assert_checkout_clean "IsaacLab checkout is clean ($ISAACLAB_CHECKOUT)"
 }
 
 check_lock() {
@@ -143,10 +128,10 @@ check_lock() {
   pass "torch is the cu130 build"
   grep -q 'pypi.nvidia.cn' uv.lock || fail "no pypi.nvidia.cn URLs: the NVIDIA index did not come from ./uv.toml"
   pass "NVIDIA packages come from pypi.nvidia.cn"
-  if grep -q "$ISAACLAB_CHECKOUT" uv.lock; then
-    fail "uv.lock references the local checkout"
+  if grep -qE '^source = \{ (path|editable)' uv.lock; then
+    fail "uv.lock resolves something from a local path"
   fi
-  pass "no local checkout paths in uv.lock"
+  pass "uv.lock resolves everything from an index or a git URL"
 }
 
 check_portable() {
@@ -183,7 +168,6 @@ print(f"      isaaclab.__file__ = {pathlib.Path(isaaclab.__file__).parent}")
 assert ".venv" in str(dist._path), "isaaclab did not come from the project venv"
 PY
   pass "isaaclab installed from the wheel"
-  assert_checkout_clean "checkout still clean after install"
 }
 
 check_git_mirror() {

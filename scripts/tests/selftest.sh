@@ -120,10 +120,6 @@ ln -sf "$project_dir/scripts/check.sh" "$tmp/check-link"
 run bash -c 'cd / && "$1" bogus' _ "$tmp/check-link"
 expect "a symlinked check.sh works" "$code" "1"
 
-run env ISAACLAB_CHECKOUT="$tmp/absent" ./scripts/check.sh deps
-expect "a missing checkout does not fail the install check" "$code" "0"
-contains "and is reported instead of silently passing" "$out" "no git checkout at"
-
 # A failed relock must not leave a half-rewritten lock; UV_OFFLINE makes it fail fast.
 lock_sum="$(md5sum uv.lock | cut -d' ' -f1)"
 run env UV_OFFLINE=1 ./scripts/check.sh portable
