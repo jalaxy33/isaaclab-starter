@@ -11,7 +11,8 @@
 ```
 
 装依赖一律走 `./scripts/sync.sh`：它先加载 `scripts/env.sh`，其中的超时和镜像设置
-是安装成功的必要条件。装坏了、或者怀疑环境不对，看 [`DEVELOPING.md`](DEVELOPING.md)。
+是安装成功的必要条件。**装了 Isaac Sim 之后，同步也要带 `--extra isaacsim`**，否则
+`uv sync` 会把它卸载。装坏了、或者怀疑环境不对，看 [`DEVELOPMENT.md`](DEVELOPMENT.md)。
 
 ## 运行
 

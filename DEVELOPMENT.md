@@ -1,4 +1,4 @@
-# DEVELOPING
+# DEVELOPMENT
 
 维护本目录时看这里。日常使用见 [README.md](README.md)。
 
@@ -14,6 +14,10 @@
 | `scripts/git-mirror.sh` | 被 source：git 依赖走镜像 | 不直接跑 |
 | `scripts/arch-shim/` | 被 source：补 Isaac Sim 需要的 `.so.2`，带生成物 `lib/` | 不直接跑 |
 | `scripts/tests/kit_smoke.py` | 无界面起 Kit 一次然后退出 | 由 `check.sh sim` 调用 |
+| `labprobe/` | 一次性脚手架：一个模块，通过入口点注册任务 | 不直接跑 |
+
+`labprobe/` 不是项目源码树，是探针。它存在的唯一目的是证明"项目自己的任务可以挂在库外面"，
+所以用 flat layout 放在根目录而不是 `src/`。真项目从这里抄形状，不复用代码。
 
 `scripts/check.sh` 各 stage 断言什么、花多少时间，列在它自己的头部（`./scripts/check.sh` 不带参数等于
 `all`，不含 `sim`）。两个只对它有用的开关：`ISAACLAB_CHECKOUT=` 指定库源码路径（不存在时相关断言
@@ -50,5 +54,15 @@ source `env.sh` 即可，不要复制里面的设置。
 - `mujoco-warp` 版本不对 → Warp 报 `contact_force_fn` 重载不匹配
 
 缺了整个块则安静地退回 isaaclab 3.0.0rc1 + isaacsim 6.1.0.0。这三种里只有最后一种会被
-`check.sh lock` 挡住，前两种只有真跑一个环境才会暴露——所以改完依赖，除了 `check.sh`，还要跑一次
-`./run.sh isaaclab zero_agent --task LabProbe-Cartpole-Direct --num_envs 8 --max_steps 20`。
+`check.sh lock` 挡住，前两种只有真跑一个环境才会暴露。
+
+改完依赖后跑这三条：
+
+```bash
+./run.sh isaaclab example markers --max_steps 30 --visualizer none
+./run.sh isaaclab example ray-caster --max_steps 30 --visualizer none
+./run.sh isaaclab zero_agent --task LabProbe-Cartpole-Direct --num_envs 8 --max_steps 20
+```
+
+`--visualizer none` 就是无界面（`--headless` 这个参数不存在）。示例资产缓存在 `/tmp/https/`，
+tmpfs，重启后要重下；慢的时候打开 `run.sh` 里注释掉的 `ISAACSIM_ASSET_REGION_PROFILE=china`。
